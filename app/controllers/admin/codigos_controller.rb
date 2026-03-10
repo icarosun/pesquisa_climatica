@@ -28,13 +28,13 @@ class Admin::CodigosController < ApplicationController
     csv_data = CSV.generate(headers: true) do |csv|
       perguntas_total = @respostas.first.respostas.size
       cabecalho = (1..perguntas_total).map { |i| "Q#{i.to_s.rjust(2, '0')}" }
-      cabecalho += ["Comentário Final", "Criado em"]
+      cabecalho += ["Comentário Final", "Criado em", "codigo"]
 
       csv << cabecalho
 
       @respostas.each do |r| 
         linha = r.respostas.map(&:to_i)
-        linha += [r.comentario_final, r.created_at.strftime("%d/%m/%y %H:%M")]
+        linha += [r.comentario_final, r.created_at.strftime("%d/%m/%y %H:%M"), r.codigo]
         csv << linha
       end
     end
